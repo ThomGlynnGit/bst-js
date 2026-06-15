@@ -18,4 +18,20 @@ export class Tree {
 
     return root;
   }
+
+  includes(value) {
+    let node = this.root;
+    while (node !== null) {
+      if (node.data === value) {
+        return true;
+      } else if (node.data > value) {
+        node = node.leftChild;
+        console.log("left");
+      } else if (node.data < value) {
+        node = node.rightChild;
+        console.log("right");
+      }
+    }
+    return false;
+  }
 }
