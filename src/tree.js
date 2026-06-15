@@ -87,4 +87,23 @@ export class Tree {
   delete(value) {
     this.root = this.#deleteItem(value);
   }
+
+  levelOrderForEach(callback) {
+    if (typeof callback !== "function") {
+      throw new Error("Callback function is required");
+    }
+
+    if (!this.root) return;
+
+    const queue = [this.root];
+
+    while (queue.length > 0) {
+      const node = queue.shift();
+
+      callback(node.data);
+
+      if (node.leftChild) queue.push(node.leftChild);
+      if (node.rightChild) queue.push(node.rightChild);
+    }
+  }
 }
