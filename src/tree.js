@@ -41,18 +41,50 @@ export class Tree {
 
     // Find the node who is going to have
     // the new node as its child
-    let curr = this.root;
-    while (curr !== null) {
-      if (curr.data > value && curr.leftChild !== null) {
-        curr = curr.leftChild;
-      } else if (curr.data < value && curr.rightChild !== null) {
-        curr = curr.rightChild;
+    let node = this.root;
+    while (node !== null) {
+      if (node.data > value && node.leftChild !== null) {
+        node = node.leftChild;
+      } else if (node.data < value && node.rightChild !== null) {
+        node = node.rightChild;
       } else break;
     }
 
     // If key is smaller, make it left
     // child, else right child
-    if (curr.data > value) curr.leftChild = temp;
-    else curr.rightChild = temp;
+    if (node.data > value) node.leftChild = temp;
+    else node.rightChild = temp;
+  }
+
+  #deleteItem(value, node = this.root) {
+    if (node === null) return null;
+
+    if (value < node.data) {
+      node.leftChild = this.#deleteItem(value, node.leftChild);
+    } else if (value > node.data) {
+      node.rightChild = this.#deleteItem(value, node.rightChild);
+    } else {
+      // Node with 0 or 1 child
+      if (node.leftChild === null) return node.rightChild;
+      if (node.rightChild === null) return node.leftChild;
+
+      // Node with 2 children
+      const succ = this.#getSuccessor(node);
+      node.data = succ.data;
+      node.rightChild = this.#deleteItem(succ.data, node.rightChild);
+    }
+
+    return node;
+  }
+
+  //find smallest in right subtree
+  #getSuccessor(node) {
+    node = node.rightChild;
+    while (node !== null && node.leftChild !== null) node = node.leftChild;
+    return node;
+  }
+
+  delete(value) {
+    this.root = this.#deleteItem(value);
   }
 }
