@@ -12,5 +12,6 @@ const prettyPrint = (node, prefix = "", isLeft = true) => {
 
 const binarySearchTree = new Tree([4, 6, 1, 134, 65, 8, 2, 12, 14]);
 
+binarySearchTree.insert(42);
 prettyPrint(binarySearchTree.root);
-console.log(binarySearchTree.includes(12));
+//console.log(binarySearchTree.includes(42));

@@ -26,12 +26,33 @@ export class Tree {
         return true;
       } else if (node.data > value) {
         node = node.leftChild;
-        console.log("left");
       } else if (node.data < value) {
         node = node.rightChild;
-        console.log("right");
       }
     }
     return false;
+  }
+
+  insert(value) {
+    const temp = new Node(value);
+
+    // If tree is empty
+    if (this.root === null) return temp;
+
+    // Find the node who is going to have
+    // the new node as its child
+    let curr = this.root;
+    while (curr !== null) {
+      if (curr.data > value && curr.leftChild !== null) {
+        curr = curr.leftChild;
+      } else if (curr.data < value && curr.rightChild !== null) {
+        curr = curr.rightChild;
+      } else break;
+    }
+
+    // If key is smaller, make it left
+    // child, else right child
+    if (curr.data > value) curr.leftChild = temp;
+    else curr.rightChild = temp;
   }
 }
