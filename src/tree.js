@@ -236,4 +236,22 @@ export class Tree {
     }
     return undefined;
   }
+
+  isBalanced() {
+    const leftHeight = this.height(this.root.leftChild.data);
+    const rightHeight = this.height(this.root.rightChild.data);
+    let difference = 0;
+
+    if (leftHeight > rightHeight) {
+      difference = leftHeight - rightHeight;
+    } else if (rightHeight > leftHeight) {
+      difference = rightHeight - leftHeight;
+    }
+
+    if (difference > 1) {
+      return false;
+    } else {
+      return true;
+    }
+  }
 }
