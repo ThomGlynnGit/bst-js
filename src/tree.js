@@ -33,6 +33,20 @@ export class Tree {
     return false;
   }
 
+  find(value) {
+    let node = this.root;
+    while (node !== null) {
+      if (node.data === value) {
+        return node;
+      } else if (node.data > value) {
+        node = node.leftChild;
+      } else if (node.data < value) {
+        node = node.rightChild;
+      }
+    }
+    return undefined;
+  }
+
   insert(value) {
     const temp = new Node(value);
 
@@ -105,5 +119,121 @@ export class Tree {
       if (node.leftChild) queue.push(node.leftChild);
       if (node.rightChild) queue.push(node.rightChild);
     }
+  }
+
+  preOrderForEach(callback) {
+    if (typeof callback !== "function") {
+      throw new Error("Callback function is required");
+    }
+
+    if (!this.root) return;
+
+    const stack = [this.root];
+
+    while (stack.length > 0) {
+      const node = stack.pop();
+
+      callback(node.data);
+
+      // Push right first so left is processed first
+      if (node.rightChild) stack.push(node.rightChild);
+
+      if (node.leftChild) stack.push(node.leftChild);
+    }
+  }
+
+  inOrderForEach(callback) {
+    if (typeof callback !== "function") {
+      throw new Error("Callback function is required");
+    }
+
+    const stack = [];
+    let current = this.root;
+
+    while (current || stack.length > 0) {
+      // Go as far left as possible
+      while (current) {
+        stack.push(current);
+        current = current.leftChild;
+      }
+
+      // Visit node
+      current = stack.pop();
+      callback(current.data);
+
+      // Move to right subtree
+      current = current.rightChild;
+    }
+  }
+
+  postOrderForEach(callback) {
+    if (typeof callback !== "function") {
+      throw new Error("Callback function is required");
+    }
+
+    const stack = [];
+    let current = this.root;
+    let lastVisited = null;
+
+    while (current || stack.length > 0) {
+      if (current) {
+        stack.push(current);
+        current = current.leftChild;
+      } else {
+        const peekNode = stack[stack.length - 1];
+
+        if (peekNode.rightChild && lastVisited !== peekNode.rightChild) {
+          current = peekNode.rightChild;
+        } else {
+          callback(peekNode.data);
+          lastVisited = stack.pop();
+        }
+      }
+    }
+  }
+
+  height(value) {
+    const node = this.find(value);
+
+    if (!node) return undefined;
+
+    const queue = [node];
+    let height = -1;
+
+    while (queue.length > 0) {
+      const levelSize = queue.length;
+      height++;
+
+      for (let i = 0; i < levelSize; i++) {
+        const current = queue.shift();
+
+        if (current.leftChild) {
+          queue.push(current.leftChild);
+        }
+
+        if (current.rightChild) {
+          queue.push(current.rightChild);
+        }
+      }
+    }
+
+    return height;
+  }
+
+  depth(value) {
+    let node = this.root;
+    let level = 0;
+    while (node !== null) {
+      if (node.data === value) {
+        return level;
+      } else if (node.data > value) {
+        node = node.leftChild;
+        level++;
+      } else if (node.data < value) {
+        node = node.rightChild;
+        level++;
+      }
+    }
+    return undefined;
   }
 }

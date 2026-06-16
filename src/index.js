@@ -15,4 +15,5 @@ const binarySearchTree = new Tree([4, 6, 1, 134, 65, 8, 2, 12, 14]);
 binarySearchTree.insert(42);
 binarySearchTree.delete(6);
 prettyPrint(binarySearchTree.root);
+console.log(binarySearchTree.height(1));
 //console.log(binarySearchTree.includes(42));
