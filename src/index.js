@@ -16,6 +16,9 @@ binarySearchTree.insert(42);
 binarySearchTree.delete(6);
 binarySearchTree.insert(156);
 prettyPrint(binarySearchTree.root);
-console.log(binarySearchTree.height(1));
 console.log(binarySearchTree.isBalanced());
+binarySearchTree.rebalance();
+prettyPrint(binarySearchTree.root);
+console.log(binarySearchTree.isBalanced());
+
 //console.log(binarySearchTree.includes(42));

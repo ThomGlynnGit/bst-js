@@ -133,7 +133,7 @@ export class Tree {
     while (stack.length > 0) {
       const node = stack.pop();
 
-      callback(node.data);
+      callback(node);
 
       // Push right first so left is processed first
       if (node.rightChild) stack.push(node.rightChild);
@@ -159,7 +159,7 @@ export class Tree {
 
       // Visit node
       current = stack.pop();
-      callback(current.data);
+      callback(current);
 
       // Move to right subtree
       current = current.rightChild;
@@ -237,9 +237,12 @@ export class Tree {
     return undefined;
   }
 
-  isBalanced() {
-    const leftHeight = this.height(this.root.leftChild.data);
-    const rightHeight = this.height(this.root.rightChild.data);
+  #isNodeBalanced(node) {
+    let leftHeight = 0;
+    let rightHeight = 0;
+
+    if (node.leftChild) leftHeight = this.height(node.leftChild.data);
+    if (node.rightChild) rightHeight = this.height(node.rightChild.data);
     let difference = 0;
 
     if (leftHeight > rightHeight) {
@@ -253,5 +256,27 @@ export class Tree {
     } else {
       return true;
     }
+  }
+
+  isBalanced() {
+    let balanced = true;
+
+    this.preOrderForEach((node) => {
+      if (!this.#isNodeBalanced(node)) {
+        balanced = false;
+      }
+    });
+
+    return balanced;
+  }
+
+  rebalance() {
+    const values = [];
+
+    this.inOrderForEach((node) => {
+      values.push(node.data);
+    });
+
+    this.root = this.#buildTree(values);
   }
 }
